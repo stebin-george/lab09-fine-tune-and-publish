@@ -30,6 +30,8 @@ MODEL=Stebin-george/lakeshore-ticket-sorter python app.py
 
 Paste one message, read the suggested queue and the four scores, then clear the box. An empty box returns "Enter a support message before asking for a queue." `python app.py` with no `MODEL` uses the local `model/` folder instead.
 
+[reports/demo.mp4](reports/demo.mp4) is the fallback recording: the app open in a browser, one message for each queue with its scores, then an empty box and that message.
+
 ## Data and split
 
 `tickets_data.py` builds 1,200 messages with seed 2026. Call it with the defaults and do not edit it. The split is stratified 60% / 20% / 20%, seed 2026, and it is made once before anything is fitted. That is 720, 240, and 240 rows, with no shared ticket ids. Small training sets of 50, 150, and 300 rows are stratified draws from the training part only. The same draw is given to every method at that size and seed. The test rows are scored once, after validation has chosen the method.
