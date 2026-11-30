@@ -1,0 +1,41 @@
+text,label
+"Double charged.",billing
+"The app quoted a few dollars and my card was hit for a lot more.",billing
+"Can you reverse the extra charge from my ride home on Wednesday?",billing
+"I closed the membership and a renewal still came out of my account.",billing
+"My reciept for the yearly plan shows a price we never agreed on.",billing
+"There is a fee on last month's statement that I cannot match to any trip.",billing
+"The temporary hold on my card is still sitting there after I returned the bike.",billing
+"Why did an unlock fee get added when I already pay for the whole year?",billing
+"The money that left my bank is higher than the confirmation screen.",billing
+"I only rode for a couple of minutes before the bike died, and you billed the whole thing anyway.",billing
+"Flat tire.",bike_fault
+"The brakes were terible and I rolled through the crosswalk.",bike_fault
+"Something underneath clanked on every crack in the road.",bike_fault
+"The saddle sank all the way down and I had to stand for the rest of the ride.",bike_fault
+"Front light is smashed, so this bike should not be out after dark.",bike_fault
+"A pedal came off in my hand about a block from the office.",bike_fault
+"The chain threw itself off before I got to the lights.",bike_fault
+"Gears will not change. I was stuck spinning.",bike_fault
+"The handlebar wobbles and the bell is missing.",bike_fault
+"I unlocked it and the rear wheel was already too soft to ride, so I walked it back.",bike_fault
+"Dock is full.",station
+"The rack by the lake would not let the bike go.",station
+"I got there at rush hour and every space was taken, so the ride would not end.",station
+"Kiosk screen is frozen on a blank page.",station
+"That staion has been empty since the weekend.",station
+"The lock light stayed red and never clicked shut.",station
+"The keypad keeps rejecting the code from my phone.",station
+"Please put more spots on this corner. It is packed by eight.",station
+"Nothing left to rent when I walked over this morning.",station
+"I pushed the bike in and the app never marked the ride as finished.",station
+"Can't sign in.",account
+"The password reset never arrived in my inbox.",account
+"After updating the app, my pasword is rejected.",account
+"Please switch the email on my profile to the new one.",account
+"It says my plan expired even though I renewed it yesterday.",account
+"I want the account and the saved rides deleted.",account
+"The app claims this phone number is already registered to someone else.",account
+"I would rather pay once a year than every month.",account
+"My surname is wrong on the profile and I cannot edit it.",account
+"The login page loops. I enter the code, it thinks, and I am back at the start.",account
