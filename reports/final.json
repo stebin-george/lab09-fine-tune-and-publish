@@ -1,0 +1,79 @@
+{
+  "split_seed": 2026,
+  "sizes": [
+    50,
+    150,
+    300
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "epochs": 3,
+  "head_learning_rate": 0.001,
+  "full_learning_rate": 5e-05,
+  "chosen_method": "full",
+  "chosen_on": "mean validation accuracy at n=300",
+  "published_finetune": "full",
+  "published_train_size": 300,
+  "published_seed": 2026,
+  "validation_at_largest": {
+    "majority": {
+      "mean": 0.291667,
+      "min": 0.291667,
+      "max": 0.291667
+    },
+    "tfidf": {
+      "mean": 0.873611,
+      "min": 0.858333,
+      "max": 0.891667
+    },
+    "head": {
+      "mean": 0.7333333333333334,
+      "min": 0.675,
+      "max": 0.7625
+    },
+    "full": {
+      "mean": 0.9083333333333332,
+      "min": 0.8875,
+      "max": 0.925
+    }
+  },
+  "test": {
+    "majority": {
+      "accuracy": 0.2875,
+      "macro_f1": 0.11165048543689321
+    },
+    "tfidf": {
+      "accuracy": 0.8625,
+      "macro_f1": 0.8621687136393019
+    },
+    "head": {
+      "accuracy": 0.8125,
+      "macro_f1": 0.810944129930678
+    },
+    "full": {
+      "accuracy": 0.8958333333333334,
+      "macro_f1": 0.8948014795975394
+    }
+  },
+  "own_messages": {
+    "majority": {
+      "accuracy": 0.25,
+      "macro_f1": 0.1
+    },
+    "tfidf": {
+      "accuracy": 0.8,
+      "macro_f1": 0.7992063492063493
+    },
+    "head": {
+      "accuracy": 0.775,
+      "macro_f1": 0.7709899749373432
+    },
+    "full": {
+      "accuracy": 0.825,
+      "macro_f1": 0.8236312706900941
+    }
+  }
+}

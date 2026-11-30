@@ -1,0 +1,6 @@
+mode,learning_rate,best_epoch,val_accuracy
+head,0.0005,2,0.587500
+head,0.001,2,0.629167
+head,0.002,2,0.545833
+full,2e-05,2,0.500000
+full,5e-05,2,0.741667
