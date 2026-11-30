@@ -1,8 +1,8 @@
 # Lakeshore Ticket Sorter: fine-tuning against a baseline
 
-Model: local `model/` until you run `hf auth login` and `python publish.py` (see Publishing)
+Model: https://huggingface.co/Stebin-george/lakeshore-ticket-sorter
 
-Space: none, fallback used. Hugging Face was not logged in on this computer, so a Space could not be created.
+Space: none, fallback used. The account is less than 30 days old, so Hugging Face refused a free ZeroGPU Space.
 
 ## What it does
 
@@ -22,7 +22,13 @@ python -m pytest
 
 `python run_experiments.py` rewrites `reports/results.csv`, `reports/epoch_log.csv`, `reports/learning_curve.png`, `reports/confusion_matrix.png`, and `reports/final.json`. It also rebuilds `model/`, which is about 256 MB and is listed in `.gitignore`. The first run downloads DistilBERT, so it needs a network. `reports/settings_search.csv` is the separate learning-rate check: `python run_experiments.py --search`. PyTorch is limited to one thread. Another computer can differ in the last digits.
 
-To open the local demo, run `python app.py` and paste a message. An empty box returns "Enter a support message before asking for a queue." After the model is on the Hub, `MODEL=your-name/lakeshore-ticket-sorter python app.py` loads that repository instead of `model/`.
+The demo below loads the published model, not the local folder:
+
+```bash
+MODEL=Stebin-george/lakeshore-ticket-sorter python app.py
+```
+
+Paste one message, read the suggested queue and the four scores, then clear the box. An empty box returns "Enter a support message before asking for a queue." `python app.py` with no `MODEL` uses the local `model/` folder instead.
 
 ## Data and split
 
@@ -67,18 +73,18 @@ The confusion matrix for the chosen method is `reports/confusion_matrix.png`.
 
 ## Publishing
 
-`python run_experiments.py` writes the chosen full fine-tune, trained on 300 rows with seed 2026, into `model/`, including the model card. That folder is not committed.
+`python run_experiments.py` writes the chosen full fine-tune, trained on 300 rows with seed 2026, into `model/`, including the model card. That folder is not committed. It is already uploaded to https://huggingface.co/Stebin-george/lakeshore-ticket-sorter
 
-Sign in without putting a token in the repo:
+`publish.py` uploads `model/` and then tries to create `space/` on ZeroGPU hardware. Creating the Space returned HTTP 402: the account must be 30 days old to host a free ZeroGPU Space. The Space files are still in `space/` for a later try. They load `Stebin-george/lakeshore-ticket-sorter` unless `MODEL` is set, return a score for every queue, and ask for text when the box is empty. The Space README sets `sdk: gradio`, `sdk_version: 6.32.0`, and `app_file: app.py`.
+
+Sign in without putting a token in the repo, then publish again with:
 
 ```bash
 hf auth login
-HF_MODEL_ID=your-name/lakeshore-ticket-sorter \
-HF_SPACE_ID=your-name/lakeshore-ticket-sorter \
+HF_MODEL_ID=Stebin-george/lakeshore-ticket-sorter \
+HF_SPACE_ID=Stebin-george/lakeshore-ticket-sorter \
 python publish.py
 ```
-
-`publish.py` uploads `model/` and then `space/`. The Space app loads `stebin-george/lakeshore-ticket-sorter` unless `MODEL` is set, returns a score for every queue, and asks for text when the box is empty. The Space README sets `sdk: gradio`, `sdk_version: 6.32.0`, and `app_file: app.py`.
 
 ## Tests
 

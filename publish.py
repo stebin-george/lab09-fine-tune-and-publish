@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from huggingface_hub import HfApi
+from huggingface_hub.errors import HfHubHTTPError
 
 ROOT = Path(__file__).resolve().parent
 
@@ -22,18 +23,26 @@ def main() -> None:
     print(f"model: https://huggingface.co/{model_id}")
     space_id = os.environ.get("HF_SPACE_ID")
     if not space_id:
+        print("Space: none, fallback used. HF_SPACE_ID was not set.")
         return
-    api.create_repo(
-        space_id,
-        repo_type="space",
-        space_sdk="gradio",
-        exist_ok=True,
-    )
-    api.upload_folder(
-        folder_path=str(ROOT / "space"),
-        repo_id=space_id,
-        repo_type="space",
-    )
+    try:
+        api.create_repo(
+            space_id,
+            repo_type="space",
+            space_sdk="gradio",
+            space_hardware="zero-a10g",
+            private=False,
+            exist_ok=True,
+        )
+        api.upload_folder(
+            folder_path=str(ROOT / "space"),
+            repo_id=space_id,
+            repo_type="space",
+        )
+    except HfHubHTTPError as error:
+        print("Space: none, fallback used.")
+        print(error)
+        return
     print(f"space: https://huggingface.co/spaces/{space_id}")
 
 

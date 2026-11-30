@@ -17,7 +17,7 @@ import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 LABELS = ["billing", "bike_fault", "station", "account"]
-MODEL_ID = os.environ.get("MODEL", "stebin-george/lakeshore-ticket-sorter")
+MODEL_ID = os.environ.get("MODEL", "Stebin-george/lakeshore-ticket-sorter")
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
 model = AutoModelForSequenceClassification.from_pretrained(MODEL_ID)
 
